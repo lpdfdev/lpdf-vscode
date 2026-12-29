@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.41.0 (core) — 2026-12-29
+### Agent skill
+- An agent skill teaches AI coding agents, such as Claude Code, Codex, Cursor and GitHub Copilot, to write Lpdf documents: the agent writes the XML, renders it, looks at every page of the PDF and fixes what it finds, then renders the document from the app with the SDK of its language. It installs from [lpdfio/lpdf-skills](https://github.com/lpdfio/lpdf-skills) with `gh skill install lpdfio/lpdf-skills lpdf` or `npx skills add lpdfio/lpdf-skills --skill lpdf`, and each release sends it there
+- The VS Code extension brings the skill to GitHub Copilot chat, with nothing else to install. VS Code reads it from 1.109 on
+- The skill reads a license key only from `LPDF_LICENSE_KEY`, which the developer sets, and never writes one into a command, a file or code
+
+### SDKs
+- **Breaking:** the .NET package is `Lpdf` on NuGet, in place of `Lpdfio.Lpdf`: `dotnet add package Lpdf`. The namespaces and the assembly keep their names, so only the package reference changes. `Lpdfio.Lpdf` keeps its versions up to 0.40.0 and gets no new ones
+- The .NET package carries its debug symbols, with Source Link to the commit it was built from: a stack trace from its C# layer names the file and the line, and a debugger steps into its source
+- The license check reports a paid key's `covers`, the last day of the releases the key covers, and the status `released_after_term` on a version released after that day (`Covers` in .NET)
+
+### The lpdf command
+- **Breaking:** the `lpdf` command in `@lpdfio/lpdf` reads the license key from `LPDF_LICENSE_KEY` when `--license` isn't given, the name the docs and the SDK examples use. `LPDF_LICENSE` is no longer read
+
+### License
+- Lpdf is now under the [Lpdf License of 2026-12-25](https://lpdf.io/license/2026-12-25/). Production use needs a license key at every tier, the free Community key included, and a paid license keeps the versions released during its term
+
 ## v0.40.0 (core) — 2026-12-06
 ### Splitting PDFs
 - `split` cuts an existing PDF into pieces, a PDF for each page scope given: `engine.split({ name: 'letters.pdf', pdf }, ['1', '2-4', '5-last'])`. A scope is written as a stamp's `page` is: a page, a range, a list such as `1,3-5`, `first`, `last`, `odd`, `even` or `each`. A piece holds the pages its scope names, each once, in the file's order, and pieces may share pages or leave pages out
