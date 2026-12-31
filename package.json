@@ -3,7 +3,7 @@
   "displayName": "Lpdf: PDF viewer, PDF diff, Markdown to PDF, and PDF templates",
   "description": "PDF as code: build templates in XML with data binding and live preview, export PDF/A, PDF/UA, PDF/X or Factur-X / ZUGFeRD, and generate the code in JavaScript, Python, Java, C# or PHP. Runs on your machine.",
   "license": "SEE LICENSE IN LICENSE",
-  "publisher": "lpdfio",
+  "publisher": "lpdfdev",
   "version": "0.0.0",
   "icon": "media/icon.png",
   "galleryBanner": {
@@ -12,13 +12,13 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/lpdfio/lpdf-vscode"
+    "url": "https://github.com/lpdfdev/lpdf-vscode"
   },
   "bugs": {
-    "url": "https://github.com/lpdfio/lpdf/issues"
+    "url": "https://github.com/lpdfdev/lpdf/issues"
   },
-  "homepage": "https://lpdf.io?utm_campaign=vscode&utm_medium=referral&utm_source=marketplace",
-  "qna": "https://github.com/lpdfio/lpdf/issues",
+  "homepage": "https://lpdf.dev?utm_campaign=vscode&utm_medium=referral&utm_source=marketplace",
+  "qna": "https://github.com/lpdfdev/lpdf/issues",
   "engines": {
     "vscode": "^1.95.0",
     "node": ">=18.17.1"
@@ -309,7 +309,7 @@
   "devDependencies": {
     "@types/node": "^22.0.0",
     "@types/vscode": "~1.95.0",
-    "@vscode/vsce": "^4.0.0",
+    "@vscode/vsce": "^4.1.1",
     "happy-dom": "^21.0.4",
     "puppeteer-core": "^24.43.1",
     "sharp": "^0.34.5",

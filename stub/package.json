@@ -1,0 +1,21 @@
+{
+  "name": "lpdf",
+  "displayName": "Lpdf (moved to lpdfdev.lpdf)",
+  "description": "Lpdf moved to lpdfdev.lpdf. This extension has no code: it installs the new one.",
+  "publisher": "lpdfio",
+  "version": "0.41.1",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lpdfdev/lpdf-vscode"
+  },
+  "homepage": "https://lpdf.dev",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "extensionDependencies": [
+    "lpdfdev.lpdf"
+  ]
+}

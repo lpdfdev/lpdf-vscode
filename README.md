@@ -69,11 +69,11 @@ Right-click a `.md` file in the Explorer and choose **Lpdf: Export PDF** to save
 2. The looks to start from: Sans, Serif and Typewriter.
 3. The file the look is written to, next to the `.md` file, for you to edit.
 
-How styles and documents link to a `.md` file, its front matter and its images: [Markdown to PDF](https://lpdf.io/docs/vscode/?utm_campaign=vscode&utm_medium=referral&utm_source=readme#markdown-to-pdf) in the docs.
+How styles and documents link to a `.md` file, its front matter and its images: [Markdown to PDF](https://lpdf.dev/docs/vscode/?utm_campaign=vscode&utm_medium=referral&utm_source=readme#markdown-to-pdf) in the docs.
 
 ## PDF templates
 
-[Lpdf](https://lpdf.io?utm_campaign=vscode&utm_medium=referral&utm_source=readme) describes a document in XML, or in code, and renders the same PDF on every platform. This extension is where you write the XML.
+[Lpdf](https://lpdf.dev?utm_campaign=vscode&utm_medium=referral&utm_source=readme) describes a document in XML, or in code, and renders the same PDF on every platform. This extension is where you write the XML.
 
 ### Start from a template
 
@@ -115,11 +115,11 @@ Run **Lpdf: Generate Code** to turn the saved XML into SDK code that builds the 
 
 ### Data, images and export
 
-A `<name>.data.json` file next to `<name>.xml` is the document's data, or **Lpdf: Link Data File...** links another. Images and fonts load from disk. **Lpdf: Export PDF** saves the PDF, and asks for passwords when the document asks for encryption. A document whose `<output>` asks for `pdfa`, `pdfua` or `pdfx` exports as PDF/A, PDF/UA or PDF/X, and a PDF/A-3 file with a `factur-x.xml` attachment as a Factur-X / ZUGFeRD e-invoice. How each works: [Author Lpdf documents](https://lpdf.io/docs/vscode/?utm_campaign=vscode&utm_medium=referral&utm_source=readme#author-lpdf-documents) in the docs.
+A `<name>.data.json` file next to `<name>.xml` is the document's data, or **Lpdf: Link Data File...** links another. Images and fonts load from disk. **Lpdf: Export PDF** saves the PDF, and asks for passwords when the document asks for encryption. A document whose `<output>` asks for `pdfa`, `pdfua` or `pdfx` exports as PDF/A, PDF/UA or PDF/X, and a PDF/A-3 file with a `factur-x.xml` attachment as a Factur-X / ZUGFeRD e-invoice. How each works: [Author Lpdf documents](https://lpdf.dev/docs/vscode/?utm_campaign=vscode&utm_medium=referral&utm_source=readme#author-lpdf-documents) in the docs.
 
 ### Copilot writes Lpdf
 
-GitHub Copilot in VS Code 1.109 or later gets Lpdf's agent skill with the extension. It teaches Copilot to write a document, render it, look at the PDF and fix what it finds, and to render the document from your app. Ask it to recreate an invoice from a PDF, to move a template to Lpdf, or to add a PDF export to your app. Other agents, such as Claude Code, Codex and Cursor, install the skill: see [Agent skill](https://lpdf.io/docs/agent-skill/?utm_campaign=vscode&utm_medium=referral&utm_source=readme) in the docs.
+GitHub Copilot in VS Code 1.109 or later gets Lpdf's agent skill with the extension. It teaches Copilot to write a document, render it, look at the PDF and fix what it finds, and to render the document from your app. Ask it to recreate an invoice from a PDF, to move a template to Lpdf, or to add a PDF export to your app. Other agents, such as Claude Code, Codex and Cursor, install the skill: see [Agent skill](https://lpdf.dev/docs/agent-skill/?utm_campaign=vscode&utm_medium=referral&utm_source=readme) in the docs.
 
 ## Works offline
 
@@ -131,11 +131,11 @@ The Lpdf engine, the PDF viewer and export all run on your machine. No server ro
 
 ## Docs
 
-[lpdf.io/docs/vscode](https://lpdf.io/docs/vscode/?utm_campaign=vscode&utm_medium=referral&utm_source=readme)
+[lpdf.dev/docs/vscode](https://lpdf.dev/docs/vscode/?utm_campaign=vscode&utm_medium=referral&utm_source=readme)
 
 ## Issues
 
-Report bugs and request features at [github.com/lpdfio/lpdf/issues](https://github.com/lpdfio/lpdf/issues), the one tracker for the engine, the SDKs and the VS Code extension. Pull requests are not accepted.
+Report bugs and request features at [github.com/lpdfdev/lpdf/issues](https://github.com/lpdfdev/lpdf/issues), the one tracker for the engine, the SDKs and the VS Code extension. Pull requests are not accepted.
 
 ---
 

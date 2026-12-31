@@ -15,7 +15,7 @@
 - **Breaking:** the `lpdf` command in `@lpdfio/lpdf` reads the license key from `LPDF_LICENSE_KEY` when `--license` isn't given, the name the docs and the SDK examples use. `LPDF_LICENSE` is no longer read
 
 ### License
-- Lpdf is now under the [Lpdf License of 2026-12-25](https://lpdf.io/license/2026-12-25/). Production use needs a license key at every tier, the free Community key included, and a paid license keeps the versions released during its term
+- Lpdf is now under the [Lpdf License of 2026-12-25](https://lpdf.dev/license/2026-12-25/). Production use needs a license key at every tier, the free Community key included, and a paid license keeps the versions released during its term
 
 ## v0.40.0 (core) — 2026-12-06
 ### Splitting PDFs
@@ -34,7 +34,7 @@
 - A stamp, a merge or a split past the memory cap names its work and says what to do: `the split needs more memory than its cap of 1024 MB: raise the cap in the engine's options, or split fewer pages at a time`. All three said the render needed more memory
 
 ### License
-- Lpdf is now under the [Lpdf License of 2026-12-05](https://lpdf.io/license/2026-12-05/). A license covers an organization and every product it builds, in place of each production system
+- Lpdf is now under the [Lpdf License of 2026-12-05](https://lpdf.dev/license/2026-12-05/). A license covers an organization and every product it builds, in place of each production system
 
 ## v0.39.1 — 2026-12-04
 ### VS Code extension
