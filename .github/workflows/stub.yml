@@ -1,9 +1,9 @@
 name: Publish the lpdfio.lpdf stub
-run-name: "Stub of lpdfio.lpdf, which points to lpdfdev.lpdf"
+run-name: "Stub of lpdfio.lpdf, which points to lpdfdev.lpdf-vscode"
 
-# Run once, by hand, after lpdfdev.lpdf is live on both registries, then delete this workflow and the
+# Run once, by hand, after lpdfdev.lpdf-vscode is live on both registries, then delete this workflow and the
 # stub/ folder. It publishes stub/ as the extension lpdfio.lpdf at 0.41.1: no code, and
-# extensionDependencies naming lpdfdev.lpdf, so that an install of the old extension brings in the new
+# extensionDependencies naming lpdfdev.lpdf-vscode, so that an install of the old extension brings in the new
 # one. The old extension keeps its history and its page, which now says it moved.
 #
 # The Marketplace trusts this workflow through a Trusted Publishing policy on the lpdfio publisher

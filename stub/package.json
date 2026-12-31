@@ -1,7 +1,7 @@
 {
   "name": "lpdf",
-  "displayName": "Lpdf (moved to lpdfdev.lpdf)",
-  "description": "Lpdf moved to lpdfdev.lpdf. This extension has no code: it installs the new one.",
+  "displayName": "Lpdf (moved to lpdfdev.lpdf-vscode)",
+  "description": "Lpdf moved to lpdfdev.lpdf-vscode. This extension has no code: it installs the new one.",
   "publisher": "lpdfio",
   "version": "0.41.1",
   "repository": {
@@ -16,6 +16,6 @@
     "Other"
   ],
   "extensionDependencies": [
-    "lpdfdev.lpdf"
+    "lpdfdev.lpdf-vscode"
   ]
 }
