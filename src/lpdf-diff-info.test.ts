@@ -90,7 +90,7 @@ describe('readDocumentProperties', () => {
         const properties = await readDocumentProperties(documentOf({
             info: {
                 Title: 'Benchmark Fixture L', Author: 'Ada', Subject: 'Tests', Keywords: 'a, b', Creator: 'Maker',
-                Producer: 'Lpdf (lpdf.io)', PDFFormatVersion: '1.7', IsLinearized: false,
+                Producer: 'Lpdf (lpdf.dev)', PDFFormatVersion: '1.7', IsLinearized: false,
             },
         }), options);
         expect(properties).toEqual({
@@ -103,7 +103,7 @@ describe('readDocumentProperties', () => {
             creationDate: undefined,
             modificationDate: undefined,
             creator: 'Maker',
-            producer: 'Lpdf (lpdf.io)',
+            producer: 'Lpdf (lpdf.dev)',
             version: '1.7',
             pageCount: 3,
             pageSize: '8.27 × 11.69 in (A4, portrait)',

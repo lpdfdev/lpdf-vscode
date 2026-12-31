@@ -7,7 +7,7 @@ contribution is a bug report with the smallest Lpdf XML that reproduces it. We
 fix it and credit you in the release notes.
 
 Report bugs and request features at
-[github.com/lpdfio/lpdf/issues](https://github.com/lpdfio/lpdf/issues), the one
+[github.com/lpdfdev/lpdf/issues](https://github.com/lpdfdev/lpdf/issues), the one
 tracker for the engine, the SDKs and this extension.
 
 ### Attach a trace
@@ -36,12 +36,12 @@ three from the same Lpdf release, the engine into `wasm/`, the schema into
 `schema/` and the skill into `skills/lpdf/`, then build:
 
 ```bash
-TAG=$(gh release view --repo lpdfio/lpdf --json tagName -q .tagName)
-gh release download "$TAG" --repo lpdfio/lpdf --pattern lpdf.js --pattern lpdf_bg.wasm --pattern THIRD_PARTY_LICENSES_ENGINE.txt --dir wasm
+TAG=$(gh release view --repo lpdfdev/lpdf --json tagName -q .tagName)
+gh release download "$TAG" --repo lpdfdev/lpdf --pattern lpdf.js --pattern lpdf_bg.wasm --pattern THIRD_PARTY_LICENSES_ENGINE.txt --dir wasm
 mkdir -p schema
-gh api -H "Accept: application/vnd.github.raw+json" "repos/lpdfio/lpdf/contents/schema/lpdf.xsd?ref=$TAG" > schema/lpdf.xsd
+gh api -H "Accept: application/vnd.github.raw+json" "repos/lpdfdev/lpdf/contents/schema/lpdf.xsd?ref=$TAG" > schema/lpdf.xsd
 CORE=$(mktemp -d)
-git clone --quiet --depth 1 --branch "$TAG" --filter=blob:none --sparse https://github.com/lpdfio/lpdf.git "$CORE"
+git clone --quiet --depth 1 --branch "$TAG" --filter=blob:none --sparse https://github.com/lpdfdev/lpdf.git "$CORE"
 git -C "$CORE" sparse-checkout set skills/lpdf
 rm -rf skills && mkdir -p skills && cp -R "$CORE/skills/lpdf" skills/
 npm install

@@ -2,7 +2,7 @@ name: Release candidate
 run-name: "RC ${{ github.event.client_payload.version }}: build and package, no publish"
 
 # Answers core's `core-rc` dispatch for a vX.Y.0-rc.N tag (Lpdf-devcycle.md
-# §4.2 in lpdfio/lpdf). Builds and packages this repo's main with the RC
+# §4.2 in lpdfdev/lpdf). Builds and packages this repo's main with the RC
 # engine and keeps the .vsix as a run artifact. Publishes nothing: no
 # Marketplace, no tag, no changelog, no GitHub Release, and no publishing
 # secret is used. release.yml stays the only path to the Marketplace.
@@ -15,7 +15,7 @@ run-name: "RC ${{ github.event.client_payload.version }}: build and package, no 
 # the run, and no .vsix is kept.
 #
 # What is still checked by hand: the extension inside VS Code. Install the .vsix
-# (`make rc-vsix` in lpdfio/lpdf), open an example, and look at preview and export.
+# (`make rc-vsix` in lpdfdev/lpdf), open an example, and look at preview and export.
 
 on:
   repository_dispatch:
@@ -57,7 +57,7 @@ jobs:
           DOWNLOADED=""
           for attempt in 1 2 3; do
             gh release download "$CORE_TAG" \
-              --repo lpdfio/lpdf \
+              --repo lpdfdev/lpdf \
               --pattern "lpdf.js" \
               --pattern "lpdf_bg.wasm" \
               --pattern "THIRD_PARTY_LICENSES_ENGINE.txt" \
@@ -81,7 +81,7 @@ jobs:
         run: |
           mkdir -p schema
           gh api -H "Accept: application/vnd.github.raw+json" \
-            "repos/lpdfio/lpdf/contents/schema/lpdf.xsd?ref=$CORE_TAG" > schema/lpdf.xsd \
+            "repos/lpdfdev/lpdf/contents/schema/lpdf.xsd?ref=$CORE_TAG" > schema/lpdf.xsd \
             || { echo "::error::Could not download schema/lpdf.xsd at core RC $CORE_TAG"; exit 1; }
 
       # ── Download the agent skill at the RC tag ───────────────────────────────
@@ -92,7 +92,7 @@ jobs:
       - name: Download agent skill
         run: |
           git clone --quiet --depth 1 --branch "$CORE_TAG" --filter=blob:none --sparse \
-            https://github.com/lpdfio/lpdf.git "$RUNNER_TEMP/core"
+            https://github.com/lpdfdev/lpdf.git "$RUNNER_TEMP/core"
           git -C "$RUNNER_TEMP/core" sparse-checkout set skills/lpdf
           [ -f "$RUNNER_TEMP/core/skills/lpdf/SKILL.md" ] \
             || { echo "::error::Core $CORE_TAG has no skills/lpdf/SKILL.md"; exit 1; }

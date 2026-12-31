@@ -97,7 +97,7 @@ The files in `wasm/` (`lpdf.js`, `lpdf_bg.wasm`, `lpdf.d.ts`) are proprietary
 software owned by Codesense LLC. They are NOT open-source and are NOT covered
 by the MIT License that applies to the extension source code.
 
-See LICENSE (Part 2) and https://lpdf.io/license for terms.
+See LICENSE (Part 2) and https://lpdf.dev/license for terms.
 
 ### Compiled Rust crates statically linked into the WASM binary
 

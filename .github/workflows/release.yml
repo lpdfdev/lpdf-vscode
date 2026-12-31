@@ -10,8 +10,8 @@ on:
 jobs:
   release:
     runs-on: ubuntu-24.04
-    # The Azure federated credential is bound to the environment name, so the job must declare it
-    # to get a token (Lpdf-vscode-publish.md), and each of the two names has a credential of its own.
+    # The Marketplace's Trusted Publishing policy names the environment, so the job must declare it
+    # to get a token, and each of the two names has a policy of its own on the lpdfdev publisher.
     # A run dispatched by core's release was approved there, on core's `release`. A package patch is
     # a tag pushed here, and waits for the approval of `vscode-marketplace`.
     environment: ${{ github.event_name == 'repository_dispatch' && 'vscode-marketplace-core' || 'vscode-marketplace' }}
@@ -53,10 +53,10 @@ jobs:
           fi
 
           # The newest RC of this version on the commit being released that has a green run here.
-          RELEASE_SHA=$(gh api "repos/lpdfio/lpdf/commits/$CORE_TAG" --jq .sha)
+          RELEASE_SHA=$(gh api "repos/lpdfdev/lpdf/commits/$CORE_TAG" --jq .sha)
           RC_TAG=""
-          for RC in $(gh api "repos/lpdfio/lpdf/git/matching-refs/tags/${CORE_TAG}-rc." --jq '.[].ref | ltrimstr("refs/tags/")' | sort -V -r); do
-            [ "$(gh api "repos/lpdfio/lpdf/commits/$RC" --jq .sha)" = "$RELEASE_SHA" ] || continue
+          for RC in $(gh api "repos/lpdfdev/lpdf/git/matching-refs/tags/${CORE_TAG}-rc." --jq '.[].ref | ltrimstr("refs/tags/")' | sort -V -r); do
+            [ "$(gh api "repos/lpdfdev/lpdf/commits/$RC" --jq .sha)" = "$RELEASE_SHA" ] || continue
             RC_SHA=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow rc.yml --event repository_dispatch --status success --limit 100 \
               --json displayTitle,headSha | jq -r --arg title "RC $RC:" 'map(select(.displayTitle | startswith($title))) | .[0].headSha // empty')
             if [ -n "$RC_SHA" ]; then RC_TAG=$RC; break; fi
@@ -86,7 +86,7 @@ jobs:
           DOWNLOADED=""
           for attempt in 1 2 3; do
             gh release download "$CORE_TAG" \
-              --repo lpdfio/lpdf \
+              --repo lpdfdev/lpdf \
               --pattern "lpdf.js" \
               --pattern "lpdf_bg.wasm" \
               --pattern "THIRD_PARTY_LICENSES_ENGINE.txt" \
@@ -96,7 +96,7 @@ jobs:
             sleep 10
           done
           # No fallback to the latest core: vX.Y.Z must ship engine vX.Y.0
-          # (var/VERSIONING.md in lpdfio/lpdf). ci.yml keeps its fallback.
+          # (var/VERSIONING.md in lpdfdev/lpdf). ci.yml keeps its fallback.
           if [ -z "$DOWNLOADED" ]; then
             echo "::error::Could not download core $CORE_TAG. This release must ship engine $CORE_TAG — publish that core release first, or check the tag."
             exit 1
@@ -119,7 +119,7 @@ jobs:
         run: |
           mkdir -p schema
           gh api -H "Accept: application/vnd.github.raw+json" \
-            "repos/lpdfio/lpdf/contents/schema/lpdf.xsd?ref=$CORE_TAG" > schema/lpdf.xsd \
+            "repos/lpdfdev/lpdf/contents/schema/lpdf.xsd?ref=$CORE_TAG" > schema/lpdf.xsd \
             || { echo "::error::Could not download schema/lpdf.xsd at core $CORE_TAG"; exit 1; }
 
       # ── Download the agent skill at the core tag ─────────────────────────────
@@ -130,7 +130,7 @@ jobs:
       - name: Download agent skill
         run: |
           git clone --quiet --depth 1 --branch "$CORE_TAG" --filter=blob:none --sparse \
-            https://github.com/lpdfio/lpdf.git "$RUNNER_TEMP/core"
+            https://github.com/lpdfdev/lpdf.git "$RUNNER_TEMP/core"
           git -C "$RUNNER_TEMP/core" sparse-checkout set skills/lpdf
           [ -f "$RUNNER_TEMP/core/skills/lpdf/SKILL.md" ] \
             || { echo "::error::Core $CORE_TAG has no skills/lpdf/SKILL.md"; exit 1; }
@@ -187,7 +187,7 @@ jobs:
             # Core cascade. Nobody types notes on this path — nobody can — so
             # copy core's verbatim. Core publishes its release before
             # dispatching, so the body is always readable by now.
-            BODY=$(gh release view "$CORE_TAG" --repo lpdfio/lpdf --json body -q .body | tr -d '\r')
+            BODY=$(gh release view "$CORE_TAG" --repo lpdfdev/lpdf --json body -q .body | tr -d '\r')
             HEADER="## $ADAPTER_TAG (core) — $(date -u +%F)"
           else
             # Adapter-only patch: the notes typed on this repo's own release.
@@ -243,18 +243,12 @@ jobs:
           name: lpdf-${{ env.VERSION }}
           path: lpdf.vsix
 
-      # No stored token: GitHub's OIDC token is exchanged for a short-lived Azure
-      # one by the managed identity lpdf-vscode-publisher, which is a Contributor
-      # on the lpdfio publisher.
-      - name: Log in to Azure
-        uses: azure/login@v3
-        with:
-          client-id: ${{ vars.AZURE_CLIENT_ID }}
-          tenant-id: ${{ vars.AZURE_TENANT_ID }}
-          allow-no-subscriptions: true
-
+      # No stored token: the Marketplace trusts this workflow. A Trusted Publishing policy on the
+      # lpdfdev publisher names this repository, this workflow file and the environment, and
+      # `--oidc` exchanges GitHub's OIDC token (the job's `id-token: write`) for a short-lived
+      # publishing token.
       - name: Publish to VS Code Marketplace
-        run: npx vsce publish --packagePath lpdf.vsix --azure-credential
+        run: npx vsce publish --packagePath lpdf.vsix --oidc
 
       # ── Changelog: commit ────────────────────────────────────────────────────
       # main's ruleset takes changes through a PR only, and the lpdf release App

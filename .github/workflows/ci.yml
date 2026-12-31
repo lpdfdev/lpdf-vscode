@@ -34,17 +34,17 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p wasm
-          CORE_TAG=$(gh api repos/lpdfio/lpdf/releases \
+          CORE_TAG=$(gh api repos/lpdfdev/lpdf/releases \
             --jq '[.[] | select((.draft | not) and any(.assets[]; .name == "lpdf_bg.wasm"))][0].tag_name // empty')
           if [ -z "$CORE_TAG" ]; then
-            echo "::error::No lpdfio/lpdf release has lpdf.js / lpdf_bg.wasm"
+            echo "::error::No lpdfdev/lpdf release has lpdf.js / lpdf_bg.wasm"
             exit 1
           fi
           echo "Resolved core tag: $CORE_TAG"
 
           for attempt in 1 2 3; do
             gh release download "$CORE_TAG" \
-              --repo lpdfio/lpdf \
+              --repo lpdfdev/lpdf \
               --pattern "lpdf.js" \
               --pattern "lpdf_bg.wasm" \
               --pattern "THIRD_PARTY_LICENSES_ENGINE.txt" \
@@ -69,7 +69,7 @@ jobs:
         run: |
           mkdir -p schema
           gh api -H "Accept: application/vnd.github.raw+json" \
-            "repos/lpdfio/lpdf/contents/schema/lpdf.xsd?ref=$CORE_TAG" > schema/lpdf.xsd \
+            "repos/lpdfdev/lpdf/contents/schema/lpdf.xsd?ref=$CORE_TAG" > schema/lpdf.xsd \
             || { echo "::error::Could not download schema/lpdf.xsd at core $CORE_TAG"; exit 1; }
           echo "Schema from core $CORE_TAG"
 
@@ -81,7 +81,7 @@ jobs:
       - name: Download agent skill
         run: |
           git clone --quiet --depth 1 --branch "$CORE_TAG" --filter=blob:none --sparse \
-            https://github.com/lpdfio/lpdf.git "$RUNNER_TEMP/core"
+            https://github.com/lpdfdev/lpdf.git "$RUNNER_TEMP/core"
           git -C "$RUNNER_TEMP/core" sparse-checkout set skills/lpdf
           [ -f "$RUNNER_TEMP/core/skills/lpdf/SKILL.md" ] \
             || { echo "::error::Core $CORE_TAG has no skills/lpdf/SKILL.md"; exit 1; }
