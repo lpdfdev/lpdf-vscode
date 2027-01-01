@@ -1,5 +1,5 @@
 {
-  "name": "lpdf",
+  "name": "lpdf-vscode",
   "displayName": "Lpdf: PDF viewer, PDF diff, Markdown to PDF, and PDF templates",
   "description": "PDF as code: build templates in XML with data binding and live preview, export PDF/A, PDF/UA, PDF/X or Factur-X / ZUGFeRD, and generate the code in JavaScript, Python, Java, C# or PHP. Runs on your machine.",
   "license": "SEE LICENSE IN LICENSE",
