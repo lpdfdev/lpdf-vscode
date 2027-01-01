@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.42.1 — 2027-01-01
+### VS Code extension
+- **Breaking:** the extension is now `lpdfdev.lpdf-vscode`, on the VS Code Marketplace and on Open VSX. `lpdfio.lpdf` gets no further releases, so install the new one
+- It renders with Lpdf 0.42.0. A PDF it renders without a license key links to lpdf.dev, and the extension's Marketplace page and README name lpdf.dev
+
 ## v0.41.0 (core) — 2026-12-29
 ### Agent skill
 - An agent skill teaches AI coding agents, such as Claude Code, Codex, Cursor and GitHub Copilot, to write Lpdf documents: the agent writes the XML, renders it, looks at every page of the PDF and fixes what it finds, then renders the document from the app with the SDK of its language. It installs from [lpdfio/lpdf-skills](https://github.com/lpdfio/lpdf-skills) with `gh skill install lpdfio/lpdf-skills lpdf` or `npx skills add lpdfio/lpdf-skills --skill lpdf`, and each release sends it there
